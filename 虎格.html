@@ -1,0 +1,1214 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>十六虎格专属趣味测试</title>
+    <style>
+        :root {
+            --amber: #F59E0B;
+            --amber-dark: #D97706;
+            --brown: #92400E;
+            --brown-light: #B45309;
+            --cream: #FFF8F0;
+            --cream-dark: #FEF3E4;
+            --card-bg: #FFFFFF;
+            --text: #3D2B1F;
+            --text-light: #6B4D3A;
+            --shadow: 0 4px 20px rgba(146, 64, 14, 0.10);
+            --shadow-lg: 0 12px 40px rgba(146, 64, 14, 0.15);
+            --radius: 20px;
+            --radius-sm: 12px;
+            --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', 'Hiragino Sans GB', sans-serif;
+            background: var(--cream);
+            background-image:
+                radial-gradient(ellipse at 20% 10%, rgba(245, 158, 11, 0.06) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 90%, rgba(180, 83, 9, 0.05) 0%, transparent 50%),
+                radial-gradient(ellipse at 50% 50%, rgba(245, 158, 11, 0.03) 0%, transparent 70%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            color: var(--text);
+            -webkit-tap-highlight-color: transparent;
+            user-select: none;
+            -webkit-user-select: none;
+        }
+
+        /* ===== 虎纹装饰背景 ===== */
+        body::before {
+            content: '';
+            position: fixed;
+            top: -80px;
+            right: -60px;
+            width: 280px;
+            height: 280px;
+            background: repeating-linear-gradient(45deg,
+                    transparent,
+                    transparent 8px,
+                    rgba(245, 158, 11, 0.04) 8px,
+                    rgba(245, 158, 11, 0.04) 16px),
+                repeating-linear-gradient(-45deg,
+                    transparent,
+                    transparent 8px,
+                    rgba(180, 83, 9, 0.03) 8px,
+                    rgba(180, 83, 9, 0.03) 16px);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 0;
+        }
+        body::after {
+            content: '';
+            position: fixed;
+            bottom: -50px;
+            left: -40px;
+            width: 200px;
+            height: 200px;
+            background: repeating-linear-gradient(35deg,
+                    transparent,
+                    transparent 6px,
+                    rgba(245, 158, 11, 0.05) 6px,
+                    rgba(245, 158, 11, 0.05) 12px);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .container {
+            position: relative;
+            z-index: 1;
+            width: 100%;
+            max-width: 640px;
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow-lg);
+            padding: 0;
+            overflow: hidden;
+            transition: all var(--transition);
+        }
+
+        /* ===== 顶部装饰条 ===== */
+        .top-stripe {
+            height: 6px;
+            background: linear-gradient(90deg,
+                    #F59E0B 0%, #F59E0B 25%,
+                    #D97706 25%, #D97706 50%,
+                    #B45309 50%, #B45309 75%,
+                    #92400E 75%, #92400E 100%);
+            background-size: 200% 100%;
+            animation: stripeShift 8s linear infinite;
+        }
+        @keyframes stripeShift {
+            0% {
+                background-position: 0% 0;
+            }
+            100% {
+                background-position: 200% 0;
+            }
+        }
+
+        .content-area {
+            padding: 28px 28px 32px;
+        }
+        @media (max-width: 480px) {
+            .content-area {
+                padding: 20px 16px 24px;
+            }
+            body {
+                padding: 10px;
+            }
+            .container {
+                border-radius: 16px;
+            }
+        }
+
+        /* ===== 封面页 ===== */
+        .cover {
+            text-align: center;
+            padding: 10px 0;
+        }
+        .cover-icon {
+            font-size: 72px;
+            animation: bounceTiger 2s ease-in-out infinite;
+            display: inline-block;
+        }
+        @keyframes bounceTiger {
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+            25% {
+                transform: translateY(-18px);
+            }
+            50% {
+                transform: translateY(0);
+            }
+            75% {
+                transform: translateY(-8px);
+            }
+        }
+        .cover h1 {
+            font-size: 2rem;
+            font-weight: 800;
+            margin: 8px 0 4px;
+            background: linear-gradient(135deg, #D97706, #92400E, #B45309);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: 2px;
+        }
+        @media (max-width: 480px) {
+            .cover h1 {
+                font-size: 1.5rem;
+            }
+            .cover-icon {
+                font-size: 56px;
+            }
+        }
+        .cover .subtitle {
+            font-size: 0.95rem;
+            color: var(--text-light);
+            margin-bottom: 18px;
+            letter-spacing: 1px;
+        }
+        .cover .divider {
+            width: 60px;
+            height: 3px;
+            background: var(--amber);
+            margin: 10px auto 18px;
+        }
+        .cover .intro {
+            font-size: 0.9rem;
+            color: var(--text-light);
+            line-height: 1.7;
+            margin-bottom: 24px;
+            text-align: left;
+            background: var(--cream-dark);
+            border-radius: var(--radius-sm);
+            padding: 16px 18px;
+        }
+        .cover .intro span {
+            font-weight: 700;
+            color: var(--brown);
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 14px 40px;
+            font-size: 1.05rem;
+            font-weight: 700;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            letter-spacing: 1px;
+            transition: all var(--transition);
+            position: relative;
+            overflow: hidden;
+            outline: none;
+            font-family: inherit;
+        }
+        .btn-primary {
+            background: linear-gradient(135deg, #F59E0B, #D97706);
+            color: #fff;
+            box-shadow: 0 6px 24px rgba(217, 119, 6, 0.35);
+            font-size: 1.1rem;
+            padding: 16px 48px;
+        }
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 32px rgba(217, 119, 6, 0.45);
+        }
+        .btn-primary:active {
+            transform: translateY(0);
+            box-shadow: 0 4px 16px rgba(217, 119, 6, 0.3);
+        }
+        .btn-secondary {
+            background: #fff;
+            color: var(--brown);
+            border: 2px solid #E5D5C5;
+            padding: 10px 28px;
+            font-size: 0.9rem;
+        }
+        .btn-secondary:hover {
+            background: var(--cream-dark);
+            border-color: var(--amber);
+        }
+        .btn-sm {
+            padding: 8px 20px;
+            font-size: 0.85rem;
+            letter-spacing: 0.5px;
+        }
+
+        /* ===== 题目页 ===== */
+        .quiz-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 8px;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        .question-counter {
+            font-weight: 700;
+            color: var(--brown);
+            font-size: 0.9rem;
+            white-space: nowrap;
+        }
+        .progress-bar-wrap {
+            flex: 1;
+            min-width: 120px;
+            height: 8px;
+            background: #F0E6D8;
+            border-radius: 10px;
+            overflow: hidden;
+            margin: 0 12px;
+        }
+        .progress-bar-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #F59E0B, #D97706);
+            border-radius: 10px;
+            transition: width 0.4s ease;
+        }
+        .question-text {
+            font-size: 1.15rem;
+            font-weight: 700;
+            line-height: 1.6;
+            margin: 18px 0 20px;
+            color: var(--text);
+            padding: 16px 18px;
+            background: var(--cream-dark);
+            border-radius: var(--radius-sm);
+            border-left: 4px solid var(--amber);
+        }
+        @media (max-width: 480px) {
+            .question-text {
+                font-size: 1rem;
+                padding: 12px 14px;
+                margin: 12px 0 16px;
+            }
+        }
+
+        .options-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-bottom: 24px;
+        }
+        .option-btn {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            padding: 14px 16px;
+            background: #fff;
+            border: 2px solid #EDE0D3;
+            border-radius: var(--radius-sm);
+            cursor: pointer;
+            transition: all var(--transition);
+            text-align: left;
+            font-family: inherit;
+            font-size: 0.95rem;
+            color: var(--text);
+            line-height: 1.5;
+            outline: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .option-btn:hover {
+            border-color: #F59E0B;
+            background: #FFFDF7;
+            box-shadow: 0 2px 12px rgba(245, 158, 11, 0.08);
+            transform: translateX(2px);
+        }
+        .option-btn:active {
+            transform: scale(0.985);
+            transition: transform 0.1s;
+        }
+        .option-btn.selected {
+            border-color: #D97706;
+            background: #FFF8ED;
+            box-shadow: 0 2px 16px rgba(217, 119, 6, 0.15);
+            font-weight: 600;
+        }
+        .option-letter {
+            flex-shrink: 0;
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            background: #FEF3E4;
+            color: var(--brown);
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.9rem;
+            transition: all var(--transition);
+        }
+        .option-btn.selected .option-letter {
+            background: #D97706;
+            color: #fff;
+        }
+        .option-text {
+            flex: 1;
+            padding-top: 4px;
+        }
+
+        .nav-buttons {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        /* ===== 结果页 ===== */
+        .result-header {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        .result-header .crown-icon {
+            font-size: 64px;
+            animation: bounceTiger 1.5s ease-in-out infinite;
+        }
+        .result-header h2 {
+            font-size: 1.6rem;
+            font-weight: 800;
+            margin: 6px 0;
+            background: linear-gradient(135deg, #D97706, #92400E);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .result-header .tagline {
+            font-size: 0.9rem;
+            color: var(--text-light);
+            letter-spacing: 1px;
+        }
+        .badge-tiger {
+            display: inline-block;
+            background: linear-gradient(135deg, #F59E0B, #D97706);
+            color: #fff;
+            padding: 8px 22px;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            letter-spacing: 2px;
+            margin: 8px 0 14px;
+            box-shadow: 0 4px 16px rgba(217, 119, 6, 0.3);
+            animation: glowPulse 2s ease-in-out infinite;
+        }
+        @keyframes glowPulse {
+            0%,
+            100% {
+                box-shadow: 0 4px 16px rgba(217, 119, 6, 0.3);
+            }
+            50% {
+                box-shadow: 0 6px 28px rgba(245, 158, 11, 0.5);
+            }
+        }
+        .result-desc {
+            background: var(--cream-dark);
+            border-radius: var(--radius-sm);
+            padding: 18px 20px;
+            line-height: 1.7;
+            color: var(--text);
+            font-size: 0.95rem;
+            margin-bottom: 20px;
+            text-align: left;
+        }
+        .result-desc strong {
+            color: var(--brown);
+        }
+
+        .all-scores {
+            margin-top: 16px;
+        }
+        .all-scores h3 {
+            font-size: 1rem;
+            margin-bottom: 12px;
+            color: var(--brown);
+            text-align: center;
+            letter-spacing: 1px;
+        }
+        .score-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 8px;
+            font-size: 0.85rem;
+        }
+        .score-label {
+            width: 90px;
+            text-align: right;
+            flex-shrink: 0;
+            color: var(--text);
+            font-weight: 500;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        @media (max-width: 480px) {
+            .score-label {
+                width: 70px;
+                font-size: 0.78rem;
+            }
+            .score-row {
+                gap: 6px;
+                font-size: 0.78rem;
+            }
+        }
+        .score-bar-wrap {
+            flex: 1;
+            height: 20px;
+            background: #F0E6D8;
+            border-radius: 10px;
+            overflow: hidden;
+            min-width: 40px;
+        }
+        .score-bar-fill {
+            height: 100%;
+            border-radius: 10px;
+            transition: width 0.6s ease;
+            background: linear-gradient(90deg, #E5D0B8, #C9A87C);
+        }
+        .score-bar-fill.winner {
+            background: linear-gradient(90deg, #F59E0B, #D97706);
+            box-shadow: 0 0 10px rgba(245, 158, 11, 0.35);
+        }
+        .score-num {
+            width: 28px;
+            text-align: center;
+            font-weight: 700;
+            color: var(--brown);
+            flex-shrink: 0;
+        }
+
+        .tie-notice {
+            text-align: center;
+            font-size: 0.85rem;
+            color: #B45309;
+            background: #FFF8ED;
+            padding: 10px 16px;
+            border-radius: 20px;
+            margin-top: 12px;
+            font-weight: 500;
+        }
+
+        /* ===== 过渡动画 ===== */
+        .fade-in {
+            animation: fadeIn 0.4s ease forwards;
+        }
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(12px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* ===== 滚动条美化 ===== */
+        ::-webkit-scrollbar {
+            width: 5px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #D9C5A8;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container" id="appContainer">
+        <div class="top-stripe"></div>
+        <div class="content-area" id="contentArea">
+            <!-- 动态渲染 -->
+        </div>
+    </div>
+
+    <script>
+        (function() {
+            // ==================== 题目数据 ====================
+            const questions = [{
+                id: 1,
+                text: '周末小组作业需要有人牵头组织，你更倾向于？',
+                options: [
+                    '立刻建群，分配任务，规定截止时间，按计划推进。',
+                    '先独自分析作业要求，构思一个完整方案，再号召大家分工。',
+                    '先关心谁最近比较忙，帮大家协调时间，确保没人掉队。',
+                    '随缘吧，大家怎么做就怎么做，我做好自己的部分就好。'
+                ]
+
+            }, {
+                id: 2,
+                text: '朋友因为考试失利情绪崩溃，你会？',
+                options: [
+                    '帮他分析失败原因，制定下次逆袭的战略。',
+                    '告诉他失败是成功之母，脚踏实地，以后每天监督他学习。',
+                    '温柔鼓励："你已经很努力了，一次没考好没关系，我陪你。"',
+                    '拉着他出去大吃一顿，唱歌发泄，忘掉烦恼。'
+                ]
+            }, {
+                id: 3,
+                text: '老师在课堂上发表了与你极度不认同的观点，你通常？',
+                options: [
+                    '直接举手提出质疑，现场开始辩论。',
+                    '不动声色，但课后自己动手查资料验证。',
+                    '心里不舒服但不会当面反驳，只在笔记上注明疑问。',
+                    '一下课就跟同学激动地讨论，冒出很多发散的想法。'
+                ]
+            }, {
+                id: 4,
+                text: '学校要举办一场大型晚会，你最想承担的角色是？',
+                options: [
+                    '导演或总策划，不断推翻方案想出新花招。',
+                    '舞台背后的杂工——其实是观察人类行为。',
+                    '给主持人写串词，让每句话都温暖人心。',
+                    '写一首原创诗或歌曲，在晚会上一鸣惊人。'
+                ]
+            }, {
+                id: 5,
+                text: '室友因为性格不合冷战，寝室氛围僵硬，你会？',
+                options: [
+                    '组织一次寝室会议，制定共同生活规则，大家签字画押。',
+                    '分析矛盾根源，私下拟定几种解决方案，再逐个击破说服。',
+                    '分别找他们聊天，听他们吐槽，然后想办法撮合。',
+                    '戴上耳机，在自己的世界里画画，等他们慢慢和解。'
+                ]
+            }, {
+                id: 6,
+                text: '期末考试前一个月，你通常的复习状态是？',
+                options: [
+                    '制定夺取高分的总体策略，精准打击重点，不盲目刷题。',
+                    '严格按照每日作息和复习表执行，覆盖每一个知识点。',
+                    '一边复习一边当小老师安抚同学，开导焦虑的朋友。',
+                    '复习一会就想出去透透气，拉着朋友去校门口奶茶店。'
+                ]
+            }, {
+                id: 7,
+                text: '走进一个满是陌生人的派对，你会？',
+                options: [
+                    '很快找到热络的人，一起玩游戏或拼酒。',
+                    '默默观察，找个角落待着，等感兴趣的话题再靠近。',
+                    '主动帮忙拿饮料、招呼别人，默默照顾全场。',
+                    '看到某个人觉得面善，就主动过去搭话，开启各种话题。'
+                ]
+            }, {
+                id: 8,
+                text: '发现好朋友在考试中作弊，你怎么办？',
+                options: [
+                    '引经据典跟他辩论作弊的利弊，看能不能说服他。',
+                    '心里觉得这事很没意义，但懒得管，随他去吧。',
+                    '私下找他谈心，问问是不是压力太大，给予理解。',
+                    '深深地感到失望，写一篇小作文反思友谊与道德。'
+                ]
+            }, {
+                id: 9,
+                text: '周末放松，你更喜欢的活动是？',
+                options: [
+                    '参加有组织有纪律的活动，比如学生会团建。',
+                    '独自待在图书馆看一本战略类或心理学书。',
+                    '约上一群朋友去聚餐、逛街，给大家挑礼物。',
+                    '随意出门，找个公园晒太阳听音乐，享受空闲。'
+                ]
+            }, {
+                id: 10,
+                text: '小组里有一位成员总是拖延，你会？',
+                options: [
+                    '找他严肃谈话，重申目标和奖惩，激发求胜心。',
+                    '按照组规提醒他，并记录在案，如果再不交按规则处理。',
+                    '询问他是否遇到困难，温柔鼓励并提供帮助。',
+                    '开玩笑地催促他，并提议做完请大家喝奶茶打气。'
+                ]
+            }, {
+                id: 11,
+                text: '你突然得到一笔零花钱，你会怎么用？',
+                options: [
+                    '买自己喜欢但一直舍不得的装备，比如新滑板或游戏机。',
+                    '买一套好用的工具，或者升级电脑、DIY设备。',
+                    '先请好朋友吃顿饭，再给爸妈买个小礼物。',
+                    '买一堆新奇小玩意，或者报个有意思的短期兴趣班。'
+                ]
+            }, {
+                id: 12,
+                text: '外出旅游，你通常更享受哪种方式？',
+                options: [
+                    '专挑小众冷门的地方，寻找可以研究的新奇现象。',
+                    '毫无计划地瞎逛，看路标乱走，主打随缘。',
+                    '找个有故事的古迹，静静感受历史的厚重。',
+                    '在青旅跟陌生人谈人生，聊着聊着就哭了。'
+                ]
+            }, {
+                id: 13,
+                text: '老师想推荐你参加学校的项目竞赛，你会？',
+                options: [
+                    '马上答应，并开始着手组建团队，制定详细赛前计划。',
+                    '先评估赛事含金量和自身优势，决定是否值得投入精力。',
+                    '担心会不会太累，但想到能和朋友一起合作，就答应了。',
+                    '觉得有兴趣就玩一下，没兴趣就婉拒，不会纠结。'
+                ]
+            }, {
+                id: 14,
+                text: '如果遇到一个处处针对你的人，你会？',
+                options: [
+                    '用实力和成绩碾压他，让他无话可说。',
+                    '保持距离，按照校规班规办事，不给他挑刺机会。',
+                    '尝试感化他，相信人心本善，主动释放善意。',
+                    '懒得理，但当朋友需要时，会出头幽默地怼回去。'
+                ]
+            }, {
+                id: 15,
+                text: '生活中做决定时，你最像哪种？',
+                options: [
+                    '跟着当下的感觉，干了再说，不拘小节。',
+                    '基于实际观察和经验，选择最顺手的方案。',
+                    '反复思量对别人的影响，尽量不让任何人失望。',
+                    '脑海里同时冒出好几个选项，跟着激情走。'
+                ]
+            }, {
+                id: 16,
+                text: '以下哪句最能描述你的人生态度？',
+                options: [
+                    '没有什么事情是不能够辩一辩的。',
+                    '别想那么多了，放松，宇宙会自己运转。',
+                    '我希望能让周围的人感觉到温存与希望。',
+                    '即使世界不完美，我依然愿为理想付出。'
+                ]
+            }, {
+                id: 17,
+                text: '如果你突然被选为班级代表在全校发言，你会？',
+                options: [
+                    '立刻撰写讲话稿，反复排练，确保万无一失。',
+                    '思考怎样发言能树立班级形象，甚至提出改进方案。',
+                    '打听大家的期望，发言时尽力温暖地表达班级心声。',
+                    '紧张又随性，觉得讲出真实感受就好，不用太官方。'
+                ]
+            }, {
+                id: 18,
+                text: '假期的最后一天，你通常怎么度过？',
+                options: [
+                    '规划下个学期的目标和战术，开始布局。',
+                    '检查所有作业是否齐全，整理好书包和文具。',
+                    '联系朋友，确认大家状态，互相打气迎接开学。',
+                    '抓紧最后时间狂欢，约朋友最后浪一波。'
+                ]
+            }, {
+                id: 19,
+                text: '你有一个创业小点子，周围人的反应是？',
+                options: [
+                    '先搞个地摊或者实验，卖出去再说。',
+                    '拆解成技术实现步骤，开始动手做原型。',
+                    '默默搜集资料支持你，帮你准备好后勤。',
+                    '兴奋地跟你一起头脑风暴，畅想能不能改变世界。'
+                ]
+            }, {
+                id: 20,
+                text: '你更喜欢哪种类型的书籍或影片？',
+                options: [
+                    '悬疑推理，或者揭露真相的纪录片。',
+                    '硬核科幻，或者烧脑的哲学著作。',
+                    '人性疗愈小说，或者启迪心灵的传记。',
+                    '浪漫诗集，或者催人泪下的文艺片。'
+                ]
+            }, {
+                id: 21,
+                text: '有人背后说你坏话被你知道了，你会？',
+                options: [
+                    '直接找对方当面对质，要求澄清。',
+                    '表面不动声色，暗中收集证据，有机会再反击。',
+                    '心里很难受，但只会找闺蜜或兄弟倾诉，求安慰。',
+                    '算了，懂我的人自然懂，懒得解释。'
+                ]
+            }, {
+                id: 22,
+                text: '转学到一个全新的班级，你的第一反应是？',
+                options: [
+                    '快速了解班级里的核心人物和竞争格局，寻找结盟对象。',
+                    '了解班规课表，找到自己的座位，适应上课模式。',
+                    '主动向新同学微笑，寻找谁可能需要帮助，建立友谊。',
+                    '兴奋地跟同桌聊起来，马上问清楚班上最有趣的活动。'
+                ]
+            }, {
+                id: 23,
+                text: '对于周边都在"卷"的氛围，你内心的态度是？',
+                options: [
+                    '卷就卷呗，最后看谁冲得猛。',
+                    '冷眼旁观，自己按需学习，不跟风。',
+                    '希望大家别卷那么累，经常默默照顾被卷到崩溃的朋友。',
+                    '发起一个趣味学习小组，试图让卷变得好玩点。'
+                ]
+            }, {
+                id: 24,
+                text: '如果把你比作一种自然现象，你觉得会是？',
+                options: [
+                    '闪电——来得猛烈，带着打破沉闷的能量。',
+                    '迷雾——身处其中，沉浸在自己的世界里。',
+                    '细雨——静静润物，治愈人心。',
+                    '彩虹——短暂却耀眼，带着一丝感伤与梦想。'
+                ]
+            }, {
+                id: 25,
+                text: '如果明天是世界末日，你今晚会怎么过？',
+                options: [
+                    '把重要的事列个清单，逐一完成，不留遗憾。',
+                    '一个人静静沉思，回顾一生，写下最后的感悟。',
+                    '和家人朋友们聚在一起，好好吃顿饭，表达爱意。',
+                    '抱紧宠物，听最喜欢的歌，平静地度过。'
+                ]
+            }];
+            // ==================== 虎格映射 ====================
+            // 4组映射，根据题号 (id-1)%4 确定组
+            const tigerGroups = [
+                // 组0: (id-1)%4 === 0  → 题1,5,9,13,17,21,25
+                ['啸林霸王虎', '孤傲策略虎', '热心肠大虎', '佛系艺术虎'],
+                // 组1: (id-1)%4 === 1  → 题2,6,10,14,18,22
+                ['战略谋略虎', '守规铁律虎', '鸡汤导师虎', '派对焦点虎'],
+                // 组2: (id-1)%4 === 2  → 题3,7,11,15,19,23
+                ['街头实战虎', '动手实操虎', '默默守护虎', '跳跳脑洞虎'],
+                // 组3: (id-1)%4 === 3  → 题4,8,12,16,20,24
+                ['杠精辩论虎', '躺平哲学虎', '神秘治愈虎', 'emo治愈虎'],
+            ];
+
+            const optionLetters = ['A', 'B', 'C', 'D'];
+
+            function getTigerName(questionId, optionIndex) {
+                const groupIndex = (questionId - 1) % 4;
+                return tigerGroups[groupIndex][optionIndex];
+            }
+
+            // ==================== 16种虎格描述 ====================
+            const tigerDescriptions = {
+                '啸林霸王虎': {
+                    emoji: '🐯👑',
+                    tagline: '天生的领导者，气场全开',
+                    desc: '你就像丛林中的虎王，拥有强大的组织能力和领导气质。面对混乱的局面，你总能迅速掌控全局，分配任务、制定规则，带领团队冲锋陷阵。你享受掌控感，也敢于承担责任。你的存在本身，就是一种力量——让人信赖，也让人敬畏。在朋友眼中，你是那个"有事找你准没错"的可靠存在。',
+                    traits: '领导力 · 决断力 · 责任心 · 霸气外露'
+                },
+                '孤傲策略虎': {
+                    emoji: '🐯🧠',
+                    tagline: '冷静的谋略家，深藏不露',
+                    desc: '你习惯在行动之前先思考，在喧嚣之中保持清醒。你不喜欢盲从，更不屑于随波逐流。你享受独自分析问题的过程，总能从纷繁复杂的信息中提炼出最优雅的解决方案。你或许话不多，但每一句都经过深思熟虑。低调而强大，是你最迷人的底色。',
+                    traits: '策略思维 · 独立判断 · 冷静理性 · 深谋远虑'
+                },
+                '热心肠大虎': {
+                    emoji: '🐯❤️',
+                    tagline: '温暖的大太阳，照亮身边每个人',
+                    desc: '你的心里装着一团火，总是优先考虑他人的感受。看到有人需要帮助，你会毫不犹豫地伸出援手；察觉到气氛不对劲，你会主动充当和事佬。你相信人与人之间的羁绊是最珍贵的东西，也愿意为此付出时间与精力。在你的世界里，"大家开心"比"自己赢"更重要。',
+                    traits: '共情力 · 协调力 · 温暖真诚 · 团队黏合剂'
+                },
+                '佛系艺术虎': {
+                    emoji: '🐯🎨',
+                    tagline: '随性自在的生活艺术家',
+                    desc: '你深谙"顺其自然"的智慧，不喜欢强求，也不爱纠结。你有自己丰富的精神世界，在那里你可以自由地创作、发呆、做白日梦。外界的喧嚣与你无关，你只愿按自己的节奏生活。你身上有一种令人羡慕的松弛感，仿佛在告诉世界：急什么，慢慢来，一切都会好的。',
+                    traits: '松弛感 · 创造力 · 内心丰盈 · 随遇而安'
+                },
+                '战略谋略虎': {
+                    emoji: '🐯♟️',
+                    tagline: '运筹帷幄的军师，步步为营',
+                    desc: '你看待问题总比别人多几个维度，善于从全局出发制定最优策略。无论是考试复习还是人生规划，你都有自己的"作战地图"。你不打无准备之仗，也从不盲目消耗精力——精准打击才是你的风格。在关键时刻，你总能给出让人拍案叫绝的方案。',
+                    traits: '战略眼光 · 精准高效 · 目标导向 · 足智多谋'
+                },
+                '守规铁律虎': {
+                    emoji: '🐯⚖️',
+                    tagline: '秩序的守护者，靠谱的代名词',
+                    desc: '你相信规则和纪律是这个世界运转的基石。你对自己要求严格，做事有条不紊，从不拖延。你的靠谱程度令人发指——答应的事情一定会做到，制定的计划一定会执行。虽然有时显得有点"铁面"，但大家都知道：把事情交给你，一万个放心。',
+                    traits: '自律严谨 · 可靠守信 · 按部就班 · 执行力强'
+                },
+                '鸡汤导师虎': {
+                    emoji: '🐯🍲',
+                    tagline: '心灵治愈师，温暖的心灵港湾',
+                    desc: '你天生具备治愈他人的能力。朋友难过时，你总知道该说什么；有人迷茫时，你总能给出温暖的指引。你不说教，不评判，只是静静地陪伴和鼓励。你像一盏柔和的灯，不刺眼却足够照亮黑暗。很多人说，和你聊完天后，世界都变得温柔了。',
+                    traits: '治愈力 · 倾听力 · 温柔坚定 · 精神支柱'
+                },
+                '派对焦点虎': {
+                    emoji: '🐯🎉',
+                    tagline: '社交达人，快乐的制造者',
+                    desc: '你就是人群中的那颗闪亮星星！有你在的地方永远不会冷场。你精力充沛，热情洋溢，总能把气氛带到最高点。你喜欢和人相处，也擅长用幽默和活力感染身边的人。或许有人觉得你"太闹腾"，但谁能否认——快乐本身就是一种了不起的能力。',
+                    traits: '感染力 · 幽默感 · 社交天赋 · 活力四射'
+                },
+                '街头实战虎': {
+                    emoji: '🐯💪',
+                    tagline: '行动派实干家，说干就干',
+                    desc: '你不喜欢纸上谈兵，更相信"做了再说"。你的行动力惊人，想到什么就会立刻去尝试。你有着街头智慧般的敏锐直觉，能在实践中快速学习和调整。失败？那是经验的一部分。你的人生信条是：站着不动永远不会赢，冲出去才有机会。',
+                    traits: '行动力 · 实战精神 · 敢闯敢拼 · 适应力强'
+                },
+                '动手实操虎': {
+                    emoji: '🐯🔧',
+                    tagline: '技术达人，用双手创造世界',
+                    desc: '你对手艺和技术有着天然的亲近感。你喜欢拆解东西、研究原理、动手制作。在你眼中，世界是一个可以拆开重组的大玩具。你不满足于"知道"，一定要"做到"。当别人还在讨论理论时，你已经默默地做出了一个能用的原型。这种务实的创造力，让你在任何领域都能扎扎实实地做出成绩。',
+                    traits: '动手能力 · 务实精神 · 技术天赋 · 匠心独运'
+                },
+                '默默守护虎': {
+                    emoji: '🐯🛡️',
+                    tagline: '无声的守护天使，细腻入微',
+                    desc: '你从不喧哗，却总是在最关键的时刻出现。你默默地关心着身边的人，为他们准备好可能需要的一切。你不求回报，甚至不希望被注意到——看到大家安心，你就满足了。你就像空气一样不可或缺，虽然安静，却是整个团队最坚实的后盾。',
+                    traits: '细腻体贴 · 无私奉献 · 沉稳可靠 · 幕后英雄'
+                },
+                '跳跳脑洞虎': {
+                    emoji: '🐯💡',
+                    tagline: '创意无限的思想跳跃者',
+                    desc: '你的大脑永远在高速运转，随时随地都能蹦出稀奇古怪的点子。你思维跳跃，联想丰富，总能把看似不相关的事物连接到一起，创造出令人惊喜的火花。和你聊天永远不会无聊，因为你下一秒的想法可能连你自己都预料不到。创意，是你最宝贵的超能力。',
+                    traits: '创造力 · 联想力 · 思维活跃 · 灵感喷涌'
+                },
+                '杠精辩论虎': {
+                    emoji: '🐯🗣️',
+                    tagline: '逻辑严密的思辨者，真理追求者',
+                    desc: '你对真理有着执着的追求，遇到不同观点时绝不会轻易放过。你喜欢辩论，享受思维碰撞的快感。但你不是为了抬杠而抬杠——你是真的想通过辩论接近真相。你的逻辑清晰、论据扎实，常常让对手心服口服。在朋友眼中，你是个"不好惹但值得尊重"的思辨高手。',
+                    traits: '逻辑力 · 思辨精神 · 口才出众 · 追求真理'
+                },
+                '躺平哲学虎': {
+                    emoji: '🐯🧘',
+                    tagline: '超然的观察者，看透不说透',
+                    desc: '你对很多事情都抱有一种"看透了"的淡然。不争不抢，不卷不躁，你选择用自己的节奏生活。这并非消极，而是一种通透的智慧——你知道什么值得投入精力，什么只是过眼云烟。你像一位坐在山顶的观察者，静静地看着山下的人来人往，内心波澜不惊。',
+                    traits: '通透豁达 · 内心平静 · 洞察力 · 不随波逐流'
+                },
+                '神秘治愈虎': {
+                    emoji: '🐯✨',
+                    tagline: '温柔的神秘力量，润物细无声',
+                    desc: '你身上有一种难以言说的气质——安静、深邃，又带着一丝神秘。你不刻意表现自己，但总能在不经意间治愈他人。你的存在就像夜空中最温柔的那颗星，不耀眼，却让人忍不住想要靠近。你用自己的方式理解世界，也用独特的方式温暖着身边的每一个人。',
+                    traits: '神秘魅力 · 温柔力量 · 深度共情 · 精神引力'
+                },
+                'emo治愈虎': {
+                    emoji: '🐯🌙',
+                    tagline: '感性浪漫的诗人，为理想而活',
+                    desc: '你的情感丰富而细腻，对美和艺术有着天生的敏感。你容易被感动，也敢于表达脆弱。在别人眼中你或许有些"情绪化"，但这正是你最真实的样子。你用文字、音乐或画笔记录内心的波澜，在创作中完成自我疗愈。即使世界不完美，你依然愿意为心底的理想付出一切。',
+                    traits: '艺术气质 · 情感丰沛 · 真诚勇敢 · 理想主义'
+                },
+            };
+
+            // ==================== 应用状态 ====================
+            const state = {
+                screen: 'cover', // 'cover' | 'quiz' | 'result'
+                currentQuestionIndex: 0,
+                answers: new Array(25).fill(null), // 存储选项索引 (0-3) 或 null
+                scores: null, // 结果计算后存储
+            };
+
+            const contentArea = document.getElementById('contentArea');
+
+            // ==================== 渲染函数 ====================
+            function render() {
+                contentArea.innerHTML = '';
+                const wrapper = document.createElement('div');
+                wrapper.className = 'fade-in';
+                contentArea.appendChild(wrapper);
+
+                if (state.screen === 'cover') {
+                    renderCover(wrapper);
+                } else if (state.screen === 'quiz') {
+                    renderQuiz(wrapper);
+                } else if (state.screen === 'result') {
+                    renderResult(wrapper);
+                }
+            }
+
+            function renderCover(wrapper) {
+                wrapper.innerHTML = `
+                    <div class="cover">
+                        <div class="cover-icon">🐯</div>
+                        <h1>十六虎格专属趣味测试</h1>
+                        <p class="subtitle">✨ 发现你的本命虎格 ✨</p >
+                        <div class="divider"></div>
+                        <div class="intro">
+                            <span>🐾 想知道你是哪种"虎格"吗？</span><br>
+                            下面有 <strong>25道</strong> 生活化选择题，每题四个选项，请凭<strong>第一直觉</strong>选择最符合你真实反应的选项。<br><br>
+                            测试结束后，根据计分表统计你获得的各虎格次数，<strong>最多的那个就是你的本命虎格！</strong>
+                        </div>
+                        <button class="btn btn-primary" id="btnStart">
+                            🚀 开始测试
+                        </button>
+                        <p style="margin-top:12px;font-size:0.75rem;color:#B8A590;">预计用时 3-5 分钟 · 共25题</p >
+                    </div>
+                `;
+                wrapper.querySelector('#btnStart').addEventListener('click', () => {
+                    state.screen = 'quiz';
+                    state.currentQuestionIndex = 0;
+                    state.answers = new Array(25).fill(null);
+                    state.scores = null;
+                    render();
+                    scrollToTop();
+                });
+            }
+
+            function renderQuiz(wrapper) {
+                const qIndex = state.currentQuestionIndex;
+                const q = questions[qIndex];
+                const answeredIndex = state.answers[qIndex];
+                const totalQuestions = questions.length;
+                const progressPercent = Math.round(((qIndex) / totalQuestions) * 100);
+
+                let optionsHTML = '';
+                q.options.forEach((optText, i) => {
+                    const letter = optionLetters[i];
+                    const isSelected = (answeredIndex === i);
+                    optionsHTML += `
+                        <button class="option-btn ${isSelected ? 'selected' : ''}" data-option-index="${i}">
+                            <span class="option-letter">${letter}</span>
+                            <span class="option-text">${optText}</span>
+                        </button>
+                    `;
+                });
+
+                wrapper.innerHTML = `
+                    <div class="quiz-header">
+                        <span class="question-counter">📋 第 <strong>${q.id}</strong> 题 / 共 ${totalQuestions} 题</span>
+                        <div class="progress-bar-wrap">
+                            <div class="progress-bar-fill" style="width:${progressPercent}%;"></div>
+                        </div>
+                    </div>
+                    <div class="question-text">${q.id}. ${q.text}</div>
+                    <div class="options-list" id="optionsList">
+                        ${optionsHTML}
+                    </div>
+                    <div class="nav-buttons">
+                        ${qIndex > 0 ? '<button class="btn btn-secondary btn-sm" id="btnPrev">⬅ 上一题</button>' : '<span style="width:80px;"></span>'}
+                        ${qIndex < totalQuestions - 1
+                            ? `<button class="btn btn-primary btn-sm" id="btnNext" ${answeredIndex === null ? 'disabled style="opacity:0.5;cursor:not-allowed;"' : ''}>下一题 ➡</button>`
+                            : `<button class="btn btn-primary btn-sm" id="btnSubmit" ${answeredIndex === null ? 'disabled style="opacity:0.5;cursor:not-allowed;"' : ''}>🎯 查看结果</button>`
+                        }
+                    </div>
+                `;
+
+                // 绑定选项点击事件
+                const optionsList = wrapper.querySelector('#optionsList');
+                optionsList.querySelectorAll('.option-btn').forEach(btn => {
+                    btn.addEventListener('click', function() {
+                        const optIndex = parseInt(this.getAttribute('data-option-index'));
+                        state.answers[qIndex] = optIndex;
+                        render();
+                        scrollToTop();
+                    });
+                });
+
+                // 上一题
+                const btnPrev = wrapper.querySelector('#btnPrev');
+                if (btnPrev) {
+                    btnPrev.addEventListener('click', () => {
+                        if (state.currentQuestionIndex > 0) {
+                            state.currentQuestionIndex--;
+                            render();
+                            scrollToTop();
+                        }
+                    });
+                }
+
+                // 下一题
+                const btnNext = wrapper.querySelector('#btnNext');
+                if (btnNext) {
+                    btnNext.addEventListener('click', () => {
+                        if (state.currentQuestionIndex < totalQuestions - 1 && state.answers[
+                                qIndex] !== null) {
+                            state.currentQuestionIndex++;
+                            render();
+                            scrollToTop();
+                        }
+                    });
+                }
+
+                // 提交
+                const btnSubmit = wrapper.querySelector('#btnSubmit');
+                if (btnSubmit) {
+                    btnSubmit.addEventListener('click', () => {
+                        if (state.answers[qIndex] !== null) {
+                            calculateAndShowResult();
+                        }
+                    });
+                }
+            }
+
+            function calculateAndShowResult() {
+                // 计算每种虎格的得分
+                const scoreMap = {};
+                const allTigerNames = [];
+                tigerGroups.forEach(group => {
+                    group.forEach(name => {
+                        if (!scoreMap[name]) {
+                            scoreMap[name] = 0;
+                            allTigerNames.push(name);
+                        }
+                    });
+                });
+
+                // 遍历所有题目
+                for (let i = 0; i < 25; i++) {
+                    const answerIndex = state.answers[i];
+                    if (answerIndex !== null) {
+                        const tigerName = getTigerName(i + 1, answerIndex);
+                        scoreMap[tigerName]++;
+                    }
+                }
+
+                state.scores = scoreMap;
+                state.screen = 'result';
+                render();
+                scrollToTop();
+            }
+
+            function renderResult(wrapper) {
+                const scoreMap = state.scores;
+                // 找出最高分
+                let maxScore = 0;
+                const allNames = Object.keys(scoreMap);
+                allNames.forEach(name => {
+                    if (scoreMap[name] > maxScore) maxScore = scoreMap[name];
+                });
+
+                const winners = allNames.filter(name => scoreMap[name] === maxScore);
+                const isTie = winners.length > 1;
+
+                // 构建结果头部（展示第一个获胜虎格，如有并列则展示多个）
+                let winnerBadgesHTML = '';
+                winners.forEach(w => {
+                    const info = tigerDescriptions[w];
+                    winnerBadgesHTML += `<span class="badge-tiger" style="margin:4px 6px;">${info.emoji} ${w}</span>`;
+                });
+
+                let winnerDetailHTML = '';
+                if (winners.length === 1) {
+                    const info = tigerDescriptions[winners[0]];
+                    winnerDetailHTML = `
+                        <div class="result-desc">
+                            <strong>${info.emoji} ${info.tagline}</strong><br><br>
+                            ${info.desc}<br><br>
+                            <span style="color:#B45309;font-weight:600;">🏷️ 关键词：</span>${info.traits}
+                        </div>
+                    `;
+                } else {
+                    winnerDetailHTML = '<div class="result-desc"><strong>🎭 你兼具多种虎格特质！</strong><br><br>';
+                    winners.forEach(w => {
+                        const info = tigerDescriptions[w];
+                        winnerDetailHTML +=
+                            `<strong>${info.emoji} ${w}：</strong>${info.tagline}<br>${info.desc}<br><br>`;
+                    });
+                    winnerDetailHTML +=
+                        '<span style="color:#B45309;">这说明你的性格丰富多元，能够在不同情境中自如切换，是一种难得的综合型特质！</span></div>';
+                }
+
+                // 构建所有得分条形图
+                const sortedScores = allNames.map(name => ({
+                    name,
+                    score: scoreMap[name],
+                    isWinner: scoreMap[name] === maxScore,
+                })).sort((a, b) => b.score - a.score);
+
+                let scoreBarsHTML = '';
+                const maxPossible = 7; // 单种虎格最多出现7次
+                sortedScores.forEach(item => {
+                    const barWidth = maxPossible > 0 ? Math.round((item.score / maxPossible) * 100) : 0;
+                    scoreBarsHTML += `
+                        <div class="score-row">
+                            <span class="score-label" title="${item.name}">${item.name}</span>
+                            <div class="score-bar-wrap">
+                                <div class="score-bar-fill ${item.isWinner ? 'winner' : ''}" style="width:${barWidth}%;"></div>
+                            </div>
+                            <span class="score-num">${item.score}</span>
+                        </div>
+                    `;
+                });
+
+                wrapper.innerHTML = `
+                    <div class="result-header">
+                        <div class="crown-icon">👑</div>
+                        <h2>你的本命虎格</h2>
+                        <p class="tagline">✨ 十六虎格测试结果 ✨</p >
+                        <div>${winnerBadgesHTML}</div>
+                        ${isTie ? '<div class="tie-notice">🎭 出现并列！你兼具多种虎格特质，这说明你的性格丰富而多元~</div>' : ''}
+                    </div>
+                    ${winnerDetailHTML}
+                    <div class="all-scores">
+                        <h3>📊 完整虎格得分一览</h3>
+                        ${scoreBarsHTML}
+                    </div>
+                    <div class="nav-buttons" style="margin-top:20px;">
+                        <button class="btn btn-primary" id="btnRetry">🔄 重新测试</button>
+                        <button class="btn btn-secondary" id="btnReview">📝 回顾题目</button>
+                    </div>
+                    <p style="text-align:center;margin-top:14px;font-size:0.75rem;color:#B8A590;">
+                        💡 提示：凭第一直觉作答的结果最准确哦~
+                    </p >
+                `;
+
+                // 重新测试
+                wrapper.querySelector('#btnRetry').addEventListener('click', () => {
+                    state.screen = 'cover';
+                    state.currentQuestionIndex = 0;
+                    state.answers = new Array(25).fill(null);
+                    state.scores = null;
+                    render();
+                    scrollToTop();
+                });
+
+                // 回顾题目
+                wrapper.querySelector('#btnReview').addEventListener('click', () => {
+                    state.screen = 'quiz';
+                    state.currentQuestionIndex = 0;
+                    render();
+                    scrollToTop();
+                });
+            }
+
+            function scrollToTop() {
+                const container = document.getElementById('appContainer');
+                if (container) {
+                    container.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+
+            // ==================== 键盘导航支持 ====================
+            document.addEventListener('keydown', function(e) {
+                if (state.screen === 'quiz') {
+                    const key = e.key.toUpperCase();
+                    if (['A', 'B', 'C', 'D'].includes(key)) {
+                        const optIndex = optionLetters.indexOf(key);
+                        state.answers[state.currentQuestionIndex] = optIndex;
+                        render();
+                        scrollToTop();
+                    } else if (e.key === 'ArrowRight' || e.key === 'Enter') {
+                        e.preventDefault();
+                        const totalQuestions = questions.length;
+                        const qIndex = state.currentQuestionIndex;
+                        if (state.answers[qIndex] !== null) {
+                            if (qIndex < totalQuestions - 1) {
+                                state.currentQuestionIndex++;
+                                render();
+                                scrollToTop();
+                            } else if (qIndex === totalQuestions - 1) {
+                                calculateAndShowResult();
+                            }
+                        }
+                    } else if (e.key === 'ArrowLeft') {
+                        e.preventDefault();
+                        if (state.currentQuestionIndex > 0) {
+                            state.currentQuestionIndex--;
+                            render();
+                            scrollToTop();
+                        }
+                    }
+                }
+            });
+
+            // ==================== 初始渲染 ====================
+            render();
+
+            console.log('🐯 十六虎格专属趣味测试已就绪！');
+            console.log('📋 共25道题 | 16种虎格 | 期待你的本命虎格揭晓~');
+            console.log('💡 提示：可使用键盘 A/B/C/D 快速作答，左右箭头切换题目');
+        })();
+    </script>
+</body>
+</html>
+```
